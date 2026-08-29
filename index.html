@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QuantumLearn AI — Learn quantum algorithms by watching qubits think</title>
+<meta name="description" content="An AI-tutored, interactive platform for learning quantum algorithms — real circuit simulation, live qubit visualization, and step-by-step guidance.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav__inner">
+    <a href="#top" class="nav__brand">
+      <span class="ket">|Q⟩</span>QuantumLearn<span class="dot-ai">AI</span>
+    </a>
+    <nav class="nav__links">
+      <a href="#problem">Why</a>
+      <a href="#demo">Live demo</a>
+      <a href="#features">Features</a>
+      <a href="#flow">How it works</a>
+      <a href="#audience">Who it's for</a>
+    </nav>
+    <a class="nav__cta" href="https://github.com/" target="_blank" rel="noopener">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+      View on GitHub
+    </a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero__inner">
+      <div class="hero__copy">
+        <p class="eyebrow">Smart India Hackathon 2026 · AI-based interactive quantum algorithm learning platform</p>
+        <h1 class="hero__title">Learn quantum algorithms<br>by watching qubits <span class="flip-word" aria-hidden="true"><span>think.</span><span>collapse.</span><span>entangle.</span></span></h1>
+        <p class="hero__sub">Most quantum courses hand you bra-ket notation and hope for the best. QuantumLearn AI shows you the state vector moving, lets an AI tutor explain every gate in plain language, and never asks you to trust the math blindly.</p>
+        <div class="hero__ctas">
+          <a href="#demo" class="btn btn--primary">Try the live qubit demo</a>
+          <a href="#flow" class="btn btn--ghost">See how it works</a>
+        </div>
+        <p class="hero__meta">No signup · Runs entirely in your browser · Real gate math, not a canned animation</p>
+      </div>
+
+      <div class="hero__circuit" role="img" aria-label="Diagram of a two qubit quantum circuit with Hadamard and CNOT gates">
+        <svg viewBox="0 0 460 220" class="circuit-svg">
+          <line x1="30" y1="60" x2="430" y2="60" class="qline"/>
+          <line x1="30" y1="150" x2="430" y2="150" class="qline"/>
+          <text x="6" y="65" class="qlabel">q0</text>
+          <text x="6" y="155" class="qlabel">q1</text>
+
+          <rect x="90" y="35" width="50" height="50" rx="8" class="gate gate--h"/>
+          <text x="115" y="66" class="gate-label">H</text>
+
+          <line x1="220" y1="60" x2="220" y2="150" class="wire"/>
+          <circle cx="220" cy="60" r="9" class="ctrl-dot"/>
+          <circle cx="220" cy="150" r="16" class="target-ring"/>
+          <line x1="211" y1="150" x2="229" y2="150" class="target-cross"/>
+          <line x1="220" y1="141" x2="220" y2="159" class="target-cross"/>
+
+          <rect x="320" y="35" width="50" height="50" rx="8" class="gate gate--meas"/>
+          <path d="M334 68 a12 10 0 0 1 24 0" class="meas-arc"/>
+          <line x1="346" y1="68" x2="354" y2="52" class="meas-needle"/>
+          <rect x="320" y="125" width="50" height="50" rx="8" class="gate gate--meas"/>
+          <path d="M334 158 a12 10 0 0 1 24 0" class="meas-arc"/>
+          <line x1="346" y1="158" x2="354" y2="142" class="meas-needle"/>
+        </svg>
+        <p class="hero__caption">Bell-pair circuit — the "hello world" of entanglement. Build it yourself in the demo below.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEM -->
+  <section class="problem" id="problem">
+    <div class="section__inner">
+      <p class="section__eyebrow">The problem</p>
+      <h2 class="section__title">Quantum courses teach the math before the intuition</h2>
+      <div class="compare">
+        <div class="compare__col compare__col--before">
+          <h3>Typical quantum course</h3>
+          <ul>
+            <li>Starts with linear algebra prerequisites you didn't sign up for</li>
+            <li>Bra-ket notation with no visual for what's actually happening</li>
+            <li>Static slides — no way to test "what if I apply this gate?"</li>
+            <li>You're stuck until office hours if something doesn't click</li>
+          </ul>
+        </div>
+        <div class="compare__col compare__col--after">
+          <h3>QuantumLearn AI</h3>
+          <ul>
+            <li>Starts with a qubit you can flip, rotate, and measure</li>
+            <li>Every gate redraws the state live — the math follows the intuition</li>
+            <li>Real Qiskit-backed circuit simulator, not a pre-baked animation</li>
+            <li>An AI tutor answers "why" the instant you're stuck</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIVE DEMO -->
+  <section class="demo" id="demo">
+    <div class="section__inner">
+      <p class="section__eyebrow section__eyebrow--light">Try it now</p>
+      <h2 class="section__title section__title--light">One qubit. Four gates. Real amplitudes.</h2>
+      <p class="section__lead">This isn't a mock-up — it's live complex-number math running in your browser. Apply gates, watch the probabilities and phase shift, then measure to collapse the state.</p>
+
+      <div class="qsim" id="qsim">
+        <div class="qsim__visual">
+          <svg viewBox="0 0 240 240" class="bloch-svg" aria-hidden="true">
+            <circle cx="120" cy="120" r="100" class="bloch-circle"/>
+            <line x1="120" y1="20" x2="120" y2="220" class="bloch-axis"/>
+            <line x1="20" y1="120" x2="220" y2="120" class="bloch-axis"/>
+            <text x="120" y="14" class="bloch-label">|0⟩</text>
+            <text x="120" y="234" class="bloch-label">|1⟩</text>
+            <line id="stateVector" x1="120" y1="120" x2="120" y2="20" class="bloch-vector"/>
+            <circle id="stateDot" cx="120" cy="20" r="7" class="bloch-dot"/>
+          </svg>
+          <p class="qsim__state" id="stateReadout">ψ = 1.00|0⟩ + 0.00|1⟩</p>
+        </div>
+
+        <div class="qsim__controls">
+          <div class="qsim__bars">
+            <div class="qsim__bar-row">
+              <span class="qsim__bar-label">P(|0⟩)</span>
+              <div class="qsim__bar-track"><div class="qsim__bar-fill qsim__bar-fill--zero" id="barZero" style="width:100%"></div></div>
+              <span class="qsim__bar-pct" id="pctZero">100%</span>
+            </div>
+            <div class="qsim__bar-row">
+              <span class="qsim__bar-label">P(|1⟩)</span>
+              <div class="qsim__bar-track"><div class="qsim__bar-fill qsim__bar-fill--one" id="barOne" style="width:0%"></div></div>
+              <span class="qsim__bar-pct" id="pctOne">0%</span>
+            </div>
+          </div>
+
+          <div class="qsim__gates">
+            <button class="gate-btn" data-gate="H">H<span>Hadamard</span></button>
+            <button class="gate-btn" data-gate="X">X<span>Bit flip</span></button>
+            <button class="gate-btn" data-gate="Y">Y<span>Y rotation</span></button>
+            <button class="gate-btn" data-gate="Z">Z<span>Phase flip</span></button>
+          </div>
+
+          <div class="qsim__actions">
+            <button class="btn btn--measure" id="measureBtn">Measure</button>
+            <button class="btn btn--reset" id="resetBtn">Reset to |0⟩</button>
+          </div>
+
+          <p class="qsim__result" id="measureResult" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features" id="features">
+    <div class="section__inner">
+      <p class="section__eyebrow">What's inside</p>
+      <h2 class="section__title">Four tools, one loop: see it, ask it, try it, track it</h2>
+
+      <div class="feature-grid">
+        <article class="feature-card">
+          <div class="feature-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 3v2M12 19v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M3 12h2M19 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="4.5" stroke="currentColor" stroke-width="1.6"/></svg>
+          </div>
+          <h3>AI Tutor</h3>
+          <p>Ask "why does the phase matter here" mid-simulation and get an answer tuned to what you've already learned — not a generic textbook definition.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="10" width="4" height="4" rx="1" stroke="currentColor" stroke-width="1.6"/><rect x="17" y="10" width="4" height="4" rx="1" stroke="currentColor" stroke-width="1.6"/><path d="M7 12h4M13 12h4" stroke="currentColor" stroke-width="1.6"/><circle cx="11" cy="12" r="1.5" fill="currentColor"/></svg>
+          </div>
+          <h3>Circuit Builder</h3>
+          <p>Drag gates onto qubit lines, run the circuit on a real Qiskit backend, and see the resulting statevector — not a pre-rendered GIF.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.6"/><ellipse cx="12" cy="12" rx="8" ry="3" stroke="currentColor" stroke-width="1.6"/><line x1="12" y1="4" x2="12" y2="20" stroke="currentColor" stroke-width="1.6"/></svg>
+          </div>
+          <h3>Bloch Visualizer</h3>
+          <p>Every qubit state renders on a live Bloch sphere, so superposition and phase stop being abstract and start being something you can rotate.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-card__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4 19V9M11 19V4M18 19v-7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </div>
+          <h3>Adaptive Practice</h3>
+          <p>Quizzes and mini-challenges recalibrate to what you got wrong last time, so you spend time on Grover's, not re-reading what you already know.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="flow" id="flow">
+    <div class="section__inner">
+      <p class="section__eyebrow">The learning loop</p>
+      <h2 class="section__title">Four steps, repeated until it clicks</h2>
+
+      <ol class="flow-list">
+        <li class="flow-step">
+          <span class="flow-step__num">01</span>
+          <div>
+            <h3>Pick a concept</h3>
+            <p>Superposition, entanglement, interference, or a named algorithm like Grover's or Shor's — start wherever your course or curiosity points.</p>
+          </div>
+        </li>
+        <li class="flow-step">
+          <span class="flow-step__num">02</span>
+          <div>
+            <h3>Simulate it live</h3>
+            <p>Build the circuit and run it on a real simulator backend. The statevector and Bloch sphere update as you add each gate.</p>
+          </div>
+        </li>
+        <li class="flow-step">
+          <span class="flow-step__num">03</span>
+          <div>
+            <h3>Ask the AI tutor</h3>
+            <p>Stuck on why a phase kicked back or why measurement collapsed the way it did? Ask in plain language, get an answer scaled to your level.</p>
+          </div>
+        </li>
+        <li class="flow-step">
+          <span class="flow-step__num">04</span>
+          <div>
+            <h3>Practice &amp; track</h3>
+            <p>Short adaptive quizzes lock in the concept, and a progress dashboard shows exactly which algorithms you've actually mastered.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- AUDIENCE -->
+  <section class="audience" id="audience">
+    <div class="section__inner">
+      <p class="section__eyebrow">Who it's for</p>
+      <h2 class="section__title">Built for people learning by doing</h2>
+
+      <div class="audience-grid">
+        <article class="audience-card">
+          <h3>Students</h3>
+          <p>Taking a first quantum computing or quantum information course and want the intuition the lecture slides skip.</p>
+        </article>
+        <article class="audience-card">
+          <h3>Self-taught developers</h3>
+          <p>Comfortable with code, new to bra-ket notation — you'd rather run something than derive it from scratch first.</p>
+        </article>
+        <article class="audience-card">
+          <h3>Educators</h3>
+          <p>Teaching quantum concepts and want a live, explorable visual to project instead of another static slide deck.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <div class="section__inner cta__inner">
+      <h2>Fork it, run it, teach it.</h2>
+      <p>QuantumLearn AI is an SIH2026 idea submission — the whole front end here is open source and runs with no backend for the core demo.</p>
+      <div class="hero__ctas">
+        <a href="https://github.com/" target="_blank" rel="noopener" class="btn btn--primary">View source on GitHub</a>
+        <a href="#demo" class="btn btn--ghost">Back to the demo</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer__inner">
+    <span>QuantumLearn AI — Smart India Hackathon 2026 idea submission</span>
+    <span class="footer__sep">·</span>
+    <span>MIT Licensed</span>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
